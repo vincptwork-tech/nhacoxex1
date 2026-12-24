@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhà Có Xe – Xe mô hình tỷ lệ 1:24</title>
+  <meta name="description" content="Nhà Có Xe – cửa hàng xe mô hình đồ chơi tỷ lệ 1:24: thể thao, cổ điển, địa hình.">
+  <link rel="icon" type="image/png" href="anh/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Dela+Gothic+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ĐẦU TRANG -->
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="logo" href="#top" aria-label="Nhà Có Xe, về đầu trang">
+        <img class="logo-car" src="anh/logo-xe.png" alt=""><img class="logo-text" src="anh/logo-chu.png" alt="">
+      </a>
+      <nav class="nav" aria-label="Menu chính">
+        <a href="#san-pham">Bộ sưu tập</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+      <button class="cart-button" id="openCart" type="button">
+        Giỏ hàng <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SÂN KHẤU LÁI XE -->
+    <section class="hero" id="hero" aria-label="Lái thử xe mô hình">
+      <div class="wrap hero-text">
+        <h1>Xe mô hình tỷ lệ 1:24</h1>
+        <div class="hero-side">
+          <p><strong id="heroName"></strong><br><span id="heroPrice"></span></p>
+          <button class="button" id="heroOpen" type="button">Xem hình ảnh</button>
+        </div>
+      </div>
+
+      <div class="road-scene" aria-hidden="true">
+        <div class="layer hills"></div>
+        <div class="layer city"></div>
+        <div class="road"></div>
+        <div class="speed-lines"></div>
+        <div class="hero-car" id="heroCar"></div>
+      </div>
+
+      <div class="dashboard">
+        <div class="wrap dashboard-row">
+          <button class="gas" id="gas" type="button">Giữ để tăng tốc</button>
+          <p class="speed"><span id="speed">0</span> km/h</p>
+          <div class="shelf" id="shelf" role="group" aria-label="Chọn xe"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SẢN PHẨM (danh sách nằm trong file products.js) -->
+    <section class="wrap products" id="san-pham">
+      <h2>Bộ sưu tập</h2>
+      <div class="tools">
+        <div class="filters" id="filters" role="group" aria-label="Lọc theo loại"></div>
+        <input class="search" id="search" type="search" placeholder="Tìm xe" aria-label="Tìm xe">
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="noResult" hidden>Không tìm thấy xe nào. Hãy thử từ khóa khác.</p>
+    </section>
+  </main>
+
+  <!-- CUỐI TRANG: thông tin lấy từ page Facebook Nhà Có Xe -->
+  <footer class="footer" id="lien-he">
+    <div class="wrap footer-row">
+      <img class="footer-logo" src="anh/logo-goc.jpg" alt="Logo Nhà Có Xe">
+      <div>
+        <h2>Liên hệ</h2>
+        <p>Điện thoại: <a href="tel:0396236005">039 623 6005</a></p>
+        <p>Địa chỉ: Hà Nội</p>
+        <p><a href="https://www.facebook.com/profile.php?id=61591693016993" target="_blank" rel="noopener">Facebook Nhà Có Xe</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- XEM HÌNH ẢNH XE -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerName">
+    <div class="viewer-box">
+      <div class="viewer-left">
+        <button class="photo" id="photo" type="button" aria-label="Phóng to hoặc thu nhỏ ảnh"></button>
+        <div class="thumbs" id="thumbs" role="group" aria-label="Các ảnh của xe"></div>
+      </div>
+      <div class="viewer-info">
+        <h2 id="viewerName"></h2>
+        <p id="viewerDesc"></p>
+        <dl>
+          <div><dt>Tỷ lệ</dt><dd>1:24</dd></div>
+          <div><dt>Hãng mô hình</dt><dd id="viewerMaker"></dd></div>
+          <div><dt>Chiều dài</dt><dd id="viewerLength"></dd></div>
+          <div><dt>Màu sơn</dt><dd id="viewerColor"></dd></div>
+        </dl>
+        <div class="colors" id="colors" role="group" aria-label="Chọn màu sơn"></div>
+        <p class="viewer-price" id="viewerPrice"></p>
+        <button class="button" id="viewerAdd" type="button">Thêm vào giỏ</button>
+        <div class="viewer-nav">
+          <button class="link-button" id="prevCar" type="button">Xe trước</button>
+          <button class="link-button" id="nextCar" type="button">Xe tiếp theo</button>
+          <button class="link-button" id="closeViewer" type="button">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- GIỎ HÀNG -->
+  <dialog class="cart" id="cart" aria-labelledby="cartTitle">
+    <div class="cart-head">
+      <h2 id="cartTitle">Giỏ hàng</h2>
+      <button class="link-button" id="closeCart" type="button">Đóng</button>
+    </div>
+    <p class="message" id="message" role="status" hidden></p>
+    <div id="cartItems"></div>
+    <form id="orderForm">
+      <p class="total"><span>Tổng cộng</span> <strong id="total">0 ₫</strong></p>
+      <label>Họ tên
+        <input name="name" autocomplete="name" required>
+      </label>
+      <label>Số điện thoại
+        <input name="phone" type="tel" autocomplete="tel" pattern="0[0-9]{9}" title="10 chữ số, bắt đầu bằng số 0" required>
+      </label>
+      <label>Địa chỉ nhận hàng
+        <input name="address" autocomplete="street-address" required>
+      </label>
+      <button class="button" type="submit">Đặt hàng</button>
+      <p class="note">Bản chạy thử: đơn hàng chưa được gửi đi đâu.</p>
+    </form>
+  </dialog>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
